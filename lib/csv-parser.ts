@@ -17,6 +17,9 @@ function parseAmount(raw: string | number): number {
 }
 
 function generateId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID().slice(0, 12);
+  }
   return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 }
 
@@ -78,6 +81,6 @@ function inferCategory(desc: string): string {
   if (/amazon|ebay|shopify/.test(d)) return "Shopping";
   if (/uber|lyft|doordash|grubhub|instacart|postmates/.test(d)) return "Delivery";
   if (/phone|att|verizon|t-mobile|sprint|comcast|spectrum/.test(d)) return "Utilities";
-  if (/bank|fee|service charge|maintenance/.test(d)) return "Bank Fees";
+  if (/\bbank\b|\bfee\b|service charge|maintenance/.test(d)) return "Bank Fees";
   return "Other";
 }
