@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     }
 
     const genAI = new GoogleGenerativeAI(key);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const transactions = leak.transactions
       .map((t) => `  - ${t.date}: $${t.amount.toFixed(2)} (${t.description})`)
