@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeakGuard 🛡️
 
-## Getting Started
+> AI agent that hunts hidden fees, dead subscriptions, silent price hikes, and duplicate services in your bank statement — then writes the cancellation/dispute letter for you.
 
-First, run the development server:
+**Hackathon project · FinTech + AI Agent track**
+
+---
+
+## Features
+
+- 📂 **CSV upload** — works with exports from any bank (Chase, BofA, HDFC, Mint, YNAB, etc.)
+- 🤖 **AI Agent pipeline** — Gemini 1.5 Flash analyses transactions in a structured 4-step pipeline
+- 💸 **Leak detection** — recurring charges, price hikes (+%), duplicates, zombie subs, dark patterns
+- 📋 **Dispute letter generator** — one-click formal cancellation/refund letter with your transaction data
+- 🔒 **Privacy-first** — your bank data is processed server-side only during the API call, never stored
+- ⚡ **Demo mode** — try instantly with a realistic sample statement (no API key needed for demo)
+
+## Quick Start
 
 ```bash
+npm install
+echo "GEMINI_API_KEY=your_key_here" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Get a free Gemini API key at https://aistudio.google.com/app/apikey
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- Frontend: Next.js 15 App Router + TypeScript
+- Styling: Tailwind CSS (custom financial terminal design system)
+- AI Agent: Gemini 1.5 Flash via @google/generative-ai
+- CSV Parsing: PapaParse
+- Deployment: Vercel
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx vercel --prod
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add GEMINI_API_KEY as an environment variable in Vercel dashboard.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
